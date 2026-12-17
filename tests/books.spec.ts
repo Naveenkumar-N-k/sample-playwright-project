@@ -4,7 +4,7 @@ import { Book } from '../types/types';
 import process from 'process';
 
 test('getting all books', async ({request}) => {
-    if (process.env.SOME_USERNAME && process.env.SOME_PASSWORD) console.log('Env. variables worked... :)')
+    if (!(process.env.SOME_USERNAME && process.env.SOME_PASSWORD)) throw new Error(`Env. variables not worked`)
     const books = new Books(request);
     const response:APIResponse = await books.getBooks();
     const status = response.status()
