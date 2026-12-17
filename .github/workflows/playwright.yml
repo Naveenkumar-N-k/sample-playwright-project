@@ -1,6 +1,6 @@
 name: test get all-books api
 on:
-  workflow-dispatch:
+  workflow_dispatch:
 jobs:
   test-on-ubuntu:
     runs-on: ubuntu-latest
