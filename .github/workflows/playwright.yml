@@ -5,78 +5,84 @@ jobs:
   test-on-ubuntu:
     runs-on: ubuntu-latest
     steps:
-      - name: refer our repo
+      - name: Referring our repo
         uses: actions/checkout@v7
-      - name: installing node
+        
+      - name: Installing node
         uses: actions/setup-node@v7
         with: 
           node-version: 24
-      - name: verifying node
-        run: node --version
-      - name: installing dependencies
+
+      - name: Installing dependencies
         run: npm ci
-      - name: installing playwright browsers  
-        run: npx playwright install --with-deps
-      - name: running playwright tests
+      # - name: installing playwright browsers  
+      #   run: npx playwright install --with-deps
+      - name: Running playwright tests
         run: npx playwright test
         env:
           SOME_USERNAME: ${{secrets.SOME_USERNAME}}
           SOME_PASSWORD: ${{secrets.SOME_PASSWORD}}
-      - name: test report 
+          
+      - name: Test report
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report-ubuntu
           path: playwright-report/
           retention-days: 30       
+
   test-on-mac:
     runs-on: macos-latest
     steps:
-      - name: refer our repo
+      - name: Referring our repo
         uses: actions/checkout@v7
-      - name: installing node
+        
+      - name: Installing node
         uses: actions/setup-node@v7
         with: 
           node-version: 24
-      - name: verifying node
-        run: node --version
-      - name: installing dependencies
+
+      - name: Installing dependencies
         run: npm ci
-      - name: installing playwright browsers  
-        run: npx playwright install
-      - name: running playwright tests
+      # - name: installing playwright browsers  
+      #   run: npx playwright install
+
+      - name: Running playwright tests
         run: npx playwright test
         env:
           SOME_USERNAME: ${{secrets.SOME_USERNAME}}
           SOME_PASSWORD: ${{secrets.SOME_PASSWORD}}
-      - name: test report 
+
+      - name: Test report 
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report-mac
           path: playwright-report/
-          retention-days: 30       
+          retention-days: 30
+
   test-on-windows:
     runs-on: windows-latest
     steps:
-      - name: refer our repo
+      - name: Referring our repo
         uses: actions/checkout@v7
-      - name: installing node
+
+      - name: Installing node
         uses: actions/setup-node@v7
         with: 
           node-version: 24
-      - name: verifying node
-        run: node --version
-      - name: installing dependencies
+
+      - name: Installing dependencies
         run: npm ci
-      - name: installing playwright browsers  
-        run: npx playwright install
-      - name: running playwright tests
+      # - name: installing playwright browsers  
+      #   run: npx playwright install
+      - name: Running playwright tests
         run: npx playwright test
         env:
           SOME_USERNAME: ${{secrets.SOME_USERNAME}}
           SOME_PASSWORD: ${{secrets.SOME_PASSWORD}}
-      - name: test report 
+          
+      - name: Test report 
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
