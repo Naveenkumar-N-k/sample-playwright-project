@@ -6,9 +6,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: refer our repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: installing node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with: 
           node-version: 24
       - name: verifying node
@@ -23,7 +23,7 @@ jobs:
           SOME_USERNAME: ${{secrets.SOME_USERNAME}}
           SOME_PASSWORD: ${{secrets.SOME_PASSWORD}}
       - name: test report 
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report-ubuntu
@@ -33,9 +33,9 @@ jobs:
   #   runs-on: macos-latest
   #   steps:
   #     - name: refer our repo
-  #       uses: actions/checkout@v4
+  #       uses: actions/checkout@v7
   #     - name: installing node
-  #       uses: actions/setup-node@v4
+  #       uses: actions/setup-node@v7
   #       with: 
   #         node-version: 24
   #     - name: verifying node
@@ -50,7 +50,7 @@ jobs:
   #         SOME_USERNAME: ${{secrets.SOME_USERNAME}}
   #         SOME_PASSWORD: ${{secrets.SOME_PASSWORD}}
   #     - name: test report 
-  #       uses: actions/upload-artifact@v4
+  #       uses: actions/upload-artifact@v7
   #       if: ${{ !cancelled() }}
   #       with:
   #         name: playwright-report-mac
@@ -60,9 +60,9 @@ jobs:
   #   runs-on: windows-latest
   #   steps:
   #     - name: refer our repo
-  #       uses: actions/checkout@v4
+  #       uses: actions/checkout@v7
   #     - name: installing node
-  #       uses: actions/setup-node@v4
+  #       uses: actions/setup-node@v7
   #       with: 
   #         node-version: 24
   #     - name: verifying node
@@ -77,7 +77,7 @@ jobs:
   #         SOME_USERNAME: ${{secrets.SOME_USERNAME}}
   #         SOME_PASSWORD: ${{secrets.SOME_PASSWORD}}
   #     - name: test report 
-  #       uses: actions/upload-artifact@v4
+  #       uses: actions/upload-artifact@v7
   #       if: ${{ !cancelled() }}
   #       with:
   #         name: playwright-report-windows
