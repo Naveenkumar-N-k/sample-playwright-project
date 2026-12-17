@@ -11,6 +11,18 @@ dotenv.config({
   quiet: true
 });
 
+// current date time
+const now = new Date();
+const timestamp = [
+  String(now.getDate()).padStart(2, '0'),
+  now.toLocaleString('en-US', { month: 'short' }),
+  String(now.getFullYear()).slice(-2),
+].join('-') + '--' + [
+  String(now.getHours()).padStart(2, '0'),
+  String(now.getMinutes()).padStart(2, '0'),
+  String(now.getSeconds()).padStart(2, '0'),
+].join('-');
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -25,7 +37,12 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter:[
+    ['html', {
+      outputFolder: `test-report/${timestamp}`,
+      open: 'never'
+    }]
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
