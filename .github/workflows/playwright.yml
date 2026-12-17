@@ -15,7 +15,10 @@ jobs:
 
       - name: Installing dependencies
         run: npm ci
-
+      
+      - name: Installing playwright browsers
+        run: npx playwright install --with-deps chromium
+      
       - name: Running playwright tests
         run: npx playwright test
         env:
