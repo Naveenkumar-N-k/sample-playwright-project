@@ -31,6 +31,6 @@ jobs:
         with:
           name: playwright-report-ubuntu
           path: |
-            playwright-report/
+            test-report/
             screenshot.png
           retention-days: 30

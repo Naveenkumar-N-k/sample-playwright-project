@@ -3,3 +3,7 @@
 /test-results
 /test-report
 .env
+screenshot.png
+# temp. ignored
+.dockerignore
+Dockerfile
