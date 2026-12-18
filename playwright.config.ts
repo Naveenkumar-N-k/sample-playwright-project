@@ -12,16 +12,9 @@ dotenv.config({
 });
 
 // current date time
-const now = new Date();
-const timestamp = [
-  String(now.getDate()).padStart(2, '0'),
-  now.toLocaleString('en-US', { month: 'short' }),
-  String(now.getFullYear()).slice(-2),
-].join('-') + '--' + [
-  String(now.getHours()).padStart(2, '0'),
-  String(now.getMinutes()).padStart(2, '0'),
-  String(now.getSeconds()).padStart(2, '0'),
-].join('-');
+const ISTOffset = 5.5*60*60*1000;     // IST Offset in milliseconds
+const now = new Date(Date.now() + ISTOffset).toISOString()      // current timestamp in India
+const timestampIST = now.replaceAll('T', '_').replaceAll(/\:/g, '-').replace(/\..*/, '')      // formatted in YYYY-MM-DD_HH-MM-SS
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -39,7 +32,7 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter:[
     ['html', {
-      outputFolder: `test-report/${timestamp}`,
+      outputFolder: `test-report/${timestampIST}`,
       open: 'never'
     }]
   ],
